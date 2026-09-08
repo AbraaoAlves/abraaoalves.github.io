@@ -2,9 +2,8 @@ import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "./eyebrow";
 
 /**
- * Section header from the prototype: a giant faint ghost word behind a mono
- * eyebrow + display title. The whole block reveals on scroll. Markup mirrors
- * proto's `SectionHead` (.ghosthead → .ghost + .real).
+ * Shared section header: a giant faint ghost word behind a mono eyebrow and
+ * display title. The whole block reveals on scroll.
  */
 export function SectionHead({
   eyebrow,

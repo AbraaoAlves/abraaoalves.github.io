@@ -21,8 +21,8 @@ const LOGO_LIGHT = "#1d2022";
 const LOGO_DARK = "#e7e9e9";
 
 /**
- * Contact / footer from proto/index.html: a CTA block over an ASCII logo
- * backdrop, three link columns (Navigate / Connect / Email), a version strip,
+ * Contact/footer: a CTA block over an ASCII logo backdrop, three link columns
+ * (Navigate / Connect / Email), a version strip,
  * and the editorial spotlight — hovering any link dims everything else.
  */
 export function Footer() {

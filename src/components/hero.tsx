@@ -9,8 +9,8 @@ import { useLanguage } from "./language-provider";
 import { CONTENT } from "@/lib/content";
 
 /**
- * Hero from proto/index.html: a two-column grid — lead/meta/CTAs on the left,
- * the name rendered as a shimmering ASCII wordmark on the right (collapses to a
+ * Two-column hero: lead/meta/CTAs on the left, the name rendered as a
+ * shimmering ASCII wordmark on the right (collapses to a
  * single column with the wordmark on top below 1080px).
  *
  * The ASCII canvas paints an opaque background, so it MUST match the page bg to
@@ -21,7 +21,7 @@ import { CONTENT } from "@/lib/content";
 // Page background per theme — MUST match --bg so the canvas panel is invisible.
 const PAPER_LIGHT = "#f6f5f2";
 const PAPER_DARK = "#0b0c0d";
-// ASCII ink — the proto's auto ascii-fg (one step off full contrast).
+// ASCII ink — one step off full contrast in each theme.
 const INK_LIGHT = "#1d2022";
 const INK_DARK = "#e7e9e9";
 

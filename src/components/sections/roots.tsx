@@ -6,8 +6,8 @@ import { useLanguage } from "@/components/language-provider";
 import { CONTENT } from "@/lib/content";
 
 /**
- * Roots section from proto/index.html: two highlighted paragraphs plus a mini
- * timeline beside a "Beyond the keyboard" card.
+ * Roots section: two highlighted paragraphs plus a mini timeline beside a
+ * "Beyond the keyboard" card.
  */
 export function Roots() {
   const { lang } = useLanguage();

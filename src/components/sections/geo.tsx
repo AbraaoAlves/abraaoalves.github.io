@@ -15,8 +15,8 @@ const INK_LIGHT = "#1d2022";
 const INK_DARK = "#e7e9e9";
 
 /**
- * Geospatial centerpiece from proto/index.html: a bordered card holding the US
- * map rendered as shimmering ASCII (existing engine, `ripple` shader), with a
+ * Geospatial centerpiece: a bordered card holding the US map rendered as
+ * shimmering ASCII (existing engine, `ripple` shader), with a
  * mono chrome caption and a row of stat chips.
  */
 export function Geo() {

@@ -8,7 +8,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BootSplash } from "@/components/boot-splash";
 
-// Type system from proto/index.html (the source of truth):
+// Current site type system:
 //   Space Grotesk 700 — display (headings, ghost text, names, brand)
 //   Hanken Grotesk    — body copy and leads
 //   JetBrains Mono    — eyebrows, meta, labels, buttons

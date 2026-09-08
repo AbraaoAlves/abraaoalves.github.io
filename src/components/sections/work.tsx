@@ -12,8 +12,8 @@ import { localizeHref } from "@/lib/i18n";
 const caseCta: Record<string, string> = { en: "Read the case", pt: "Ler o case" };
 
 /**
- * Work section from proto/index.html: a hairline list of roles (index / role +
- * org + year + bullets) followed by the five-migrations strip. Items with a
+ * Work section: a hairline list of roles (index / role + org + year + bullets)
+ * followed by the five-migrations strip. Items with a
  * `caseSlug` get a "Read the case →" link to their /work/<slug> deep-dive.
  */
 export function Work() {

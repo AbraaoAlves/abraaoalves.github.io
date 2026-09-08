@@ -2,9 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Mono uppercase eyebrow with a leading tick rule — the label that sits above
- * every section lead/title in the prototype. Styling lives in `.eyebrow` /
- * `.eyebrow .tick` (globals.css).
+ * Mono uppercase eyebrow with a leading tick rule. Styling lives in
+ * `.eyebrow` / `.eyebrow .tick` (globals.css).
  */
 export function Eyebrow({
   children,

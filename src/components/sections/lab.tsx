@@ -6,8 +6,8 @@ import { useLanguage } from "@/components/language-provider";
 import { CONTENT } from "@/lib/content";
 
 /**
- * Lab/writing section from proto/index.html: a lead line over a hairline list of
- * upcoming posts (date / title / tag) that slide on hover.
+ * Lab/writing section: a lead line over a hairline list of upcoming posts
+ * (date / title / tag) that slide on hover.
  */
 export function Lab() {
   const { lang } = useLanguage();

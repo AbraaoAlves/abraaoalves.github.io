@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---- Theme change: circular wipe via View Transitions (proto/index.html) ---- */
+/* ---- Theme change: circular wipe via View Transitions -------------------- */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
@@ -24,7 +24,7 @@
 @theme {
     /* Font families — wired to next/font CSS variables (see layout.tsx).
      Exposed here so both Tailwind utilities (font-display/-mono/-sans) and the
-     ported component CSS (var(--font-display) …) resolve to the same stacks. */
+     component CSS (var(--font-display) …) resolve to the same stacks. */
     --font-sans: var(--font-hanken), system-ui, sans-serif;
     --font-body: var(--font-hanken), system-ui, sans-serif;
     --font-display: var(--font-space), "Space Grotesk", sans-serif;
@@ -38,7 +38,7 @@
 }
 
 /* =========================================================================
-   Theme tokens — ported verbatim from proto/index.html (the source of truth).
+   Theme tokens for the current light and dark visual system.
    Light is the :root default; .dark (next-themes class attribute) flips to the
    near-black warm-ink slab. These are theme-switched, so they live here as
    custom properties rather than in @theme (which is static).
@@ -136,7 +136,7 @@ body {
     color: var(--bg);
 }
 
-/* film grain + vignette — the prototype's signature texture over the whole page.
+/* Film grain + vignette over the whole page.
    Fixed, non-interactive, overlay-blended at very low opacity (imperceptible on
    text, just enough tooth on the flat fields). */
 body::before {
@@ -150,8 +150,7 @@ body::before {
     mix-blend-mode: overlay;
 }
 
-/* App content sits above the grain so type stays crisp (proto gives sections
-   z-index:2 for the same reason). */
+/* App content sits above the grain so type stays crisp. */
 .app-layer {
     position: relative;
     z-index: 2;
@@ -185,7 +184,7 @@ body::before {
 }
 
 /* =========================================================================
-   Shared primitives — ported verbatim from proto/index.html.
+   Shared layout and interface primitives.
    Layout helpers, eyebrow/ghost heading, display type, and the button system.
    ========================================================================= */
 
@@ -336,7 +335,7 @@ body::before {
 }
 
 /* =========================================================================
-   Nav — fixed top bar, transparent until scrolled (proto/index.html).
+   Nav — fixed top bar, transparent until scrolled.
    ========================================================================= */
 .nav {
     position: fixed;
@@ -684,7 +683,7 @@ html.menu-open {
 }
 
 /* =========================================================================
-   Hero — proto/index.html
+   Hero
    ========================================================================= */
 .hero {
     padding-top: clamp(120px, 17vh, 180px);
@@ -877,8 +876,7 @@ html.menu-open {
 }
 
 /* =========================================================================
-   Sections — proto/index.html (Geo, Work + migrations, Stack, Mentorship,
-   Roots, Lab). Ported verbatim.
+   Sections — Geo, Work + migrations, Stack, Mentorship, Roots and Lab.
    ========================================================================= */
 
 /* ---- Geospatial centerpiece -------------------------------------------- */
@@ -1374,7 +1372,7 @@ html.menu-open {
 
 /* =========================================================================
    Contact / footer — an always-distinct surface in both themes, with an ASCII
-   logo backdrop and an editorial hover spotlight (proto/index.html).
+   logo backdrop and an editorial hover spotlight.
    ========================================================================= */
 .footer {
     position: relative;
@@ -1622,8 +1620,8 @@ html.menu-open {
 
 /* =========================================================================
    Reveal — gated by .js-anim so content is always visible if JS or the
-   animation fails (no-JS, static export, crawlers). Ported from
-   proto/index.html: visible by default, JS adds the hidden start state.
+   animation fails (no-JS, static export, crawlers). Visible by default; JS
+   adds the hidden start state.
    ========================================================================= */
 .reveal {
     opacity: 1;

@@ -1,9 +1,9 @@
 import type { Lang } from "@/components/language-provider";
 
 /**
- * Bilingual site content (EN / PT), ported from proto/index.html (the source of
- * truth). Consumed by the section components via `useLanguage()` →
- * CONTENT[lang]. SOCIALS is language-independent and uses real profile URLs.
+ * Bilingual site content (EN / PT), consumed by section components via
+ * `useLanguage()` → CONTENT[lang]. SOCIALS is language-independent and uses
+ * real profile URLs.
  */
 export type LangContent = {
   /** Accessible labels for the menu button (the nav items come from contact.navLinks). */

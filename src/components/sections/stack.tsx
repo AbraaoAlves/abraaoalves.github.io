@@ -5,7 +5,7 @@ import { SectionHead } from "@/components/ui/section-head";
 import { useLanguage } from "@/components/language-provider";
 import { CONTENT } from "@/lib/content";
 
-/** Stack/toolkit section from proto/index.html: four hairline-headed columns. */
+/** Stack/toolkit section arranged as four hairline-headed columns. */
 export function Stack() {
   const { lang } = useLanguage();
   const t = CONTENT[lang].stack;

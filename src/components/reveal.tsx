@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 /**
- * Scroll-triggered reveal (proto/index.html): content slides up and fades in
- * once when it enters the viewport.
+ * Scroll-triggered reveal: content slides up and fades in once when it enters
+ * the viewport.
  *
  * Robustness: `.reveal` is visible by default; the hidden start state only
  * applies under `.js-anim` (added pre-paint by an inline script in the layout).

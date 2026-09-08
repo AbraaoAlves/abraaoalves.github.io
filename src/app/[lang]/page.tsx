@@ -2,9 +2,8 @@ import { Hero } from "@/components/hero";
 import { Geo, Proof, Work, Stack, Mentorship } from "@/components/sections";
 
 /**
- * Home — composed from the prototype (proto/index.html) section order:
- * Hero → Geo → Work (+migrations) → Stack → Mentorship → Roots → Lab.
- * The Footer/Contact block is rendered by the layout.
+ * Localized home section order. About/Roots and Lab have dedicated routes;
+ * the Footer/Contact block is rendered by the root layout.
  */
 export default function Home() {
   return (

@@ -5,16 +5,16 @@ import { SectionHead } from "@/components/ui/section-head";
 import { useLanguage } from "@/components/language-provider";
 import { CONTENT } from "@/lib/content";
 
-// Avatar initial = first letter of the last capitalised name in the attribution
-// (mirrors the prototype). Falls back to "·".
+// Avatar initial = first letter of the last capitalised name in the
+// attribution. Falls back to "·".
 function initialOf(by: string): string {
   const names = by.match(/[A-ZÀ-Ý][a-zà-ÿ]+/g);
   return names?.at(-1)?.[0] ?? "·";
 }
 
 /**
- * Mentorship section from proto/index.html: a lead paragraph beside a stack of
- * quote cards (italic testimonial + mono attribution with an initial avatar).
+ * Mentorship section: a lead paragraph beside a stack of quote cards (italic
+ * testimonial + mono attribution with an initial avatar).
  */
 export function Mentorship() {
   const { lang } = useLanguage();

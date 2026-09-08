@@ -14,8 +14,8 @@ type ButtonProps = {
 };
 
 /**
- * CTA button rendered as a link, ported from the prototype's `.btn` system.
- * Route paths (`/lab`) use Next's <Link>; anchors (`#work`), `mailto:`, and
+ * CTA link using the shared `.btn` system. Route paths (`/lab`) use Next's
+ * <Link>; anchors (`#work`), `mailto:`, and
  * absolute URLs render a plain <a>. Variant maps to `.btn-primary`/`.btn-ghost`.
  */
 export function Button({
