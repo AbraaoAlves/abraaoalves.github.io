@@ -2,11 +2,12 @@
   "name": "abraaoalves.github.io",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.2",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "next start",
-    "lint": "next lint"
+    "dev": "bun --bun next dev --webpack",
+    "build": "bun --bun next build --webpack",
+    "start": "bun --bun next start",
+    "lint": "bun --bun eslint ."
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

@@ -31,12 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: "npm"
-          cache-dependency-path: package-lock.json
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
       - name: Setup Pages
         uses: actions/configure-pages@v4
         with:
@@ -44,9 +40,9 @@ jobs:
           # can-be-produced static export image optimization loader
           static_site_generator: next
       - name: Install dependencies
-        run: npm ci
+        run: bun ci
       - name: Build with Next.js
-        run: npm run build
+        run: bun run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

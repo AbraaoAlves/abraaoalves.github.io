@@ -19,24 +19,23 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
 ## 💻 Development
 
 ### Prerequisites
-- Node.js 20+
-- npm
+- [Bun 1.4.2](https://bun.sh/docs/installation)
 
 ### Local Setup
 1. Install dependencies:
    ```bash
-   npm install
+   bun install
    ```
 
 2. Run development server:
    ```bash
-   npm run dev
+   bun run dev
    ```
    *Note: Using `--webpack` flag in the script for MDX plugin compatibility.*
 
 3. Build for production (Static Export):
    ```bash
-   npm run build
+   bun run build
    ```
 
 ## 🚢 Deployment
