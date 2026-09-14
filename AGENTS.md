@@ -1,47 +1,191 @@
-# Project Agents Overview: abraaoalves.github.io
+# AGENTS.md — abraaoalves.github.io
 
-Este documento serve como o ponto de entrada central para agentes de IA e desenvolvedores que trabalham na manutenção e evolução deste portfólio. Ele fornece um mapa de contexto para evitar a leitura redundante de arquivos extensos.
+Guia operacional para agentes de IA e pessoas que mantêm este portfólio. Leia este arquivo antes de alterar arquitetura, conteúdo, rotas ou tooling.
 
-## 📌 Contexto Geral
-O objetivo deste projeto é reconstruir a identidade digital de **Abraão Alves**, focando em sua versatilidade como Staff Engineer, Mentor e Arquiteto de Software com 18+ anos de experiência.
+## Objetivo do produto
 
-Para detalhes sobre a visão estratégica, arquitetura proposta e referências visuais (Javis Perez), consulte o [Plano de Implementação Principal](../../conductor/plan-abraao-site.md).
+O site apresenta Abraão Alves como Staff Engineer, arquiteto de software e mentor. A narrativa combina impacto técnico, liderança, cases verificáveis e conteúdo autoral, em inglês e português.
 
-## 🧭 Navegação de Documentação
+O projeto é um site estático publicado no GitHub Pages. Preserve como prioridades:
 
-### 📖 [README.md](./README.md)
-**Use para:** Entender o setup técnico, como rodar o projeto localmente (`npm run dev --webpack`) e a stack tecnológica (Next.js 16, Tailwind 4, Framer Motion).
+- carregamento rápido e funcionamento sem backend;
+- conteúdo acessível e indexável antes da hidratação;
+- paridade de navegação entre `/en` e `/pt`;
+- respeito a tema do sistema e `prefers-reduced-motion`;
+- provas concretas de impacto em vez de afirmações genéricas.
 
-### 📋 [TODO.md](./TODO.md)
-**Use para:** Verificar o plano de execução atual e o progresso (tarefas T1–T5 + verificação final, com checkboxes). Cada tarefa é um commit atômico. 
-*Sempre consulte este arquivo antes de iniciar uma nova tarefa para garantir commits atômicos.*
+## Fontes de verdade
 
-### 🧠 [MEMORY.md](./MEMORY.md)
-**Use para:** Consultar lições aprendidas, decisões técnicas difíceis e o histórico de prompts que moldaram a narrativa atual. 
-*Contém detalhes críticos sobre o workaround do Turbopack e a integração do Code Hike.*
+- `package.json` e `bun.lock`: versões, scripts e dependências.
+- `src/app/`: rotas, layouts, metadata e composição das páginas.
+- `src/lib/content.ts`: conteúdo bilíngue da interface e links sociais.
+- `src/lib/i18n.ts`: contrato de locale e helpers de URL.
+- `src/app/globals.css`: tokens, tipografia e implementação visual atual.
+- `README.md`: onboarding resumido; confira o código quando houver divergência.
 
-## 🎨 Fonte da verdade do design
-O visual do site é definido por **`proto/index.html`** (protótipo do usuário). Decodificado em **`proto/design.md`** (spec completa) e **`proto/PLAN-proto-integration.md`** (plano de aplicação em 8 fases). Qualquer ajuste visual deve seguir o protótipo.
+Não dependa de documentos de planejamento externos ao repositório: o código e os arquivos listados acima descrevem o estado mantido da aplicação.
 
-## 🛠 Componentes Chave
-- **Tokens & tipografia:** (`src/app/globals.css`) - Sistema de 14 tokens por tema (`:root`/`.dark`), escala fluida (`--t-*`), grain, e todo o CSS de componentes/seções portado do protótipo. Fontes em `src/app/layout.tsx` (Space Grotesk display, Hanken body, JetBrains Mono).
-- **Primitivas UI:** (`src/components/ui/`) - `Eyebrow`, `Button`, `SectionHead` (ghost + título display).
-- **Hero:** (`src/components/hero.tsx`) - Grid do herói + nome como wordmark ASCII (motor existente em `src/components/asciiart/`, via prop `ripple` + fonte de blocos de sombra). Inclui a linha de **disponibilidade** (`.hero-status`, ponto "ao vivo" pulsante + `hero.availability` do content) — o sinal "now" que diferencia os dois CTAs de conversão. No mobile a linha **quebra em 2 linhas** (track `minmax(0,1fr)` + `.hero-left { min-width:0 }`); não a transforme em `inline-flex` sem quebra ou o grid estoura ~390px.
-- **Roteamento i18n por URL:** (`src/app/[lang]/`, `src/lib/i18n.ts`) - Static export, então locale **vive na URL**: tudo sob `/en/*` e `/pt/*` (`generateStaticParams → en/pt`). A raiz `/` (`src/app/page.tsx`) é um **preloader/redirect client-side** (`LocaleRedirect`) que escolhe o locale por `localStorage` → senão `navigator.language` (`pickInitialLocale`), com `noscript` de fallback. SEO: `[lang]/layout.tsx` gera title/description localizados + canonical + `og:locale`; hreflang per-URL (+`x-default`) vai no `sitemap.ts`. Helpers em `i18n.ts`: `extractLocale`, `swapLocale`, `localizeHref`.
-- **Loading (conexão lenta):** Existe uma única camada: **`BootSplash`** (`src/components/boot-splash.tsx`), um splash inline pré-JS (logo SVG + "loading…") no `layout.tsx`, com CSS autocontido (tema via `prefers-color-scheme`/`.dark`, hex hardcoded — independe do `globals.css`). Ele é renderizado no HTML estático de **toda** página, cobre o cold-load e só some via `classList` após sair de `/` para uma rota localizada (padrão do `reveal.tsx`); fica escondido sob `<noscript>`. A raiz `/` usa `LocaleRedirect`, que escolhe o locale, faz `router.prefetch(locale)` e redireciona imediatamente para `/en` ou `/pt` sem uma segunda tela de loading. **Por que não pré-carregar a home:** a home é só +3KB sobre `/`, então o ganho de rede lenta veio de enxugar o baseline, não de preload.
-- **Seções:** (`src/components/sections/`) - Geo, Work (+migrações), **Proof**, Stack, Mentorship compõem a home (`src/app/[lang]/page.tsx`, slotadas via `sections/index.ts`). **Roots** vive em `/[lang]/about` e o **Lab** em `/[lang]/lab` — nenhum dos dois aparece na home.
-- **Proof band:** (`src/components/sections/proof.tsx`) - Faixa de provas/outcomes logo após Work: 4 métricas reais (`content.ts → proof.items`, `{figure, label, href}`), grid 4-col → 2×2 no mobile com hairlines (`.proof`/`.proof-grid`/`.proof-cell`). Itens com `href` linkam pro case via `localizeHref`. Stagger via `Reveal`. **Converte afirmação em número** — a espinha de prova da home.
-- **Work → Cases:** (`src/lib/cases.ts`, `src/app/[lang]/work/(cases)/`) - Registry de case studies (`Case = {slug,title,org,year,summary,tag}`) espelhando `posts.ts`. Cada case é `(cases)/<slug>/{page.tsx, content.mdx}`: o **`page.tsx` (server) é dono do `metadata` + JSON-LD**, e importa a prosa de `content.mdx` (Code Hike marca MDX como `use client`, então MDX **não pode** `export const metadata` — daí o split). `(cases)/layout.tsx` é o wrapper de prosa + back-link "← Back to work" localizado via `params.lang`. Itens do Work com `caseSlug` (em `content.ts`) ganham o link `.case-link` "Read the case →" (`work.tsx`). Cases hoje: `smartscout-geospatial` (flagship), `notasocial` (founder). **Ao adicionar:** entry em `cases.ts` + pasta `(cases)/<slug>/` + path em `sitemap.ts` `PAGES` (sem descoberta automática) + `caseSlug` no item do Work.
-- **Demo interativa:** (`src/components/point-field-demo.tsx`) - Widget client `<PointFieldDemo />` embutido no case SmartScout: renderiza **100k pontos** num canvas (PRNG mulberry32 seeded, clusters tipo-cidade, Float32Array, plot via ImageData/alpha aditivo), com pan (drag), zoom (wheel) e medidor de FPS. Gated por `IntersectionObserver`; estático sob `prefers-reduced-motion`; cor do tema via `getComputedStyle` + `MutationObserver` pra repintar no toggle. É a **prova de habilidade de dev** (demonstra, não conta) — reusa o espírito do motor ascii sem libs novas.
-- **Nav & Footer:** (`src/components/header.tsx`, `footer.tsx`) - Nav fixa (blur ao rolar) com a marca à esquerda e, à direita, o `.nav-tools` = toggle de idioma **`PT | EN`** + botão de menu. Footer-contato (slab + backdrop ASCII do logo + spotlight). Links internos passam por `localizeHref(href, lang)`. **Contato dual-intent:** o footer tem dois `mailto:` que deixam o visitante se autoidentificar — "I'm hiring" vs "I have a project" — cada um com `subject` pré-preenchido (`contact.hireLabel/hireSubject/projectLabel/projectSubject` no `content.ts`, via `encodeURIComponent`). Zero backend (fit static export); upgrade pra Formspree/Web3Forms se quiser form depois.
-- **Menu (estilo minimalista):** (`header.tsx`) - **Único menu em todos os breakpoints** (não há mais nav inline desktop nem dropdown mobile). O botão de duas linhas vira **×** ao abrir um **overlay full-screen** (`.menu-overlay`, dentro da `.nav` z-50, abaixo dos controles da barra via z-index): links grandes left-aligned com índice `01–05` (itens vêm de `contact.navLinks` — mesma fonte do footer), **hover/foco** mantém o item em tinta cheia e apaga os irmãos (`:hover`/`:focus-within`) enquanto um **mostrador gigante de número** à direita rola para o índice ativo (`--active` via JS; `0` fixo + tira `1–N` deslizante; escondido <680px), reveal escalonado + faixa ©/versão embaixo. Comportamento: trava o scroll (`html.menu-open{overflow:hidden}`), Escape e troca de rota fecham (rota via padrão render-time "previous value", sem effect de setState), foco entra no overlay ao abrir e volta ao botão ao fechar. Labels do botão em `nav.menu`/`nav.close` (`content.ts`). Os links ficam no HTML estático (SEO) e o footer repete a nav para humanos sem-JS.
-- **Idioma & tema (sem widget flutuante):** O antigo `floating-controls` foi removido. O **toggle de idioma** (`language-toggle.tsx`, `PT | EN` estilo Akita) vive no **header** (esquerda do menu); o **toggle de tema de 3 vias** (`theme-toggle.tsx`, System/Light/Dark com wipe View-Transition) vive no **footer** (`.foot-theme`, direita, acima da faixa ©/versão), ambos no estilo do protótipo. `aria-pressed` gateado em `mounted` (hidratação segura).
-- **i18n:** (`src/lib/content.ts` + `src/components/language-provider.tsx`) - Conteúdo bilíngue EN/PT (`CONTENT`, `SOCIALS`, + `meta` por locale) consumido via `useLanguage()`. O provider deriva o `lang` da URL via `usePathname()` (servidor e cliente sempre concordam — sem mismatch); `setLang` navega para o caminho equivalente no outro locale e salva a escolha no `localStorage`. PT-BR em voz natural (não tradução literal).
-- **Reveal:** (`src/components/reveal.tsx`) - Animação de scroll baseada em CSS (`.js-anim` gate) — conteúdo visível sem JS/para crawlers.
-- **Animações & peso do baseline (SSG):** O `template.tsx` (entrada por rota) é **CSS puro** (`.route-enter` no `globals.css`, transform-only, gated em `.js-anim` + reduced-motion) — **framer-motion foi removido** (era o único consumidor; −38KB gzip em toda rota). O `LenisProvider` faz **lazy-load** do Lenis (`import("lenis")` no efeito), tirando-o do baseline inicial. Resultado: baseline de `/` caiu de ~234KB → ~193KB gzip. Mantenha animações novas em CSS/lazy; evite reintroduzir libs pesadas no caminho crítico.
-- **Logo:** (`src/components/icons/logo.tsx`) - Logo geométrica; facetas marcadas `.mark-lo` para a nav monocromática de duas tonalidades.
-- **Lab:** (`src/app/[lang]/lab/`) - Página `/[lang]/lab` no design do proto (monocromático, eyebrows, bilíngue via `useLanguage`) listando os posts no padrão `.lab-item` (data / `.ti-wrap`: título + `.ex` excerpt 2-linhas / tag). `tag` e `excerpt` (`{en,pt}`) vivem no registry `posts.ts` (não mais hack `postTags` em `page.tsx`). Cada post é `(posts)/<slug>/{page.tsx, content.mdx}` — **mesmo split server/MDX dos cases** (page.tsx é dono de `metadata` + JSON-LD `articleLd`, importa a prosa de `content.mdx`; MDX+Code Hike não exporta metadata). `(posts)/layout.tsx` localiza o "← Voltar ao Lab" via `params.lang`. Posts: `aurelia-to-react`, `rendering-100k-points`, `the-goto-lesson`. (O conteúdo MDX ainda não é traduzido — mesmo post serve nos dois locales.) **Ao adicionar:** entry em `posts.ts` + pasta + path em `sitemap.ts`.
-- **SEO / structured data:** (`src/components/json-ld.tsx`, `src/lib/structured-data.ts`) - `<JsonLd data={}>` (server) injeta `<script type="application/ld+json">` (static-export safe). `personLd` (schema `Person`: jobTitle, `sameAs` ← `SOCIALS`, `knowsLanguage`, `knowsAbout`) entra no `[lang]/layout.tsx`; `articleLd(...)` (`TechArticle`) é montado em cada `page.tsx` de post/case. Canonical+hreflang per-route via `metadata`; sitemap com `en/pt/x-default`.
+## Stack e execução
 
----
-*Este arquivo deve ser mantido atualizado a cada grande mudança na arquitetura ou fluxo de trabalho.*
+- Bun `1.4.2` como package manager e runtime dos scripts.
+- Next.js `16.2.6`, App Router e React `19.2.4`.
+- TypeScript 7 estrito, com alias `@/*` apontando para `src/*`. O compilador
+  nativo fica no alias `@typescript/native`; `@typescript/typescript6` permanece
+  sob o nome `typescript` apenas para fornecer a API usada por Next.js e ESLint.
+- Tailwind CSS 4, plugin Typography e uma camada extensa de CSS próprio.
+- MDX 3 + Remark GFM + Code Hike para artigos e blocos de código.
+- `next-themes` para tema; Lenis carregado sob demanda para smooth scroll.
+- Export estático (`output: "export"`) com imagens não otimizadas pelo servidor.
+
+Comandos canônicos:
+
+```bash
+bun install --frozen-lockfile
+bun run dev
+bun run typecheck
+bun run lint
+bun run build
+```
+
+Os scripts de Next usam `--webpack` por compatibilidade com o pipeline MDX/Code Hike. O build gera `out/`. Não versione `node_modules/`, `.next/` ou `out/`.
+
+`bun run typecheck` resolve o binário `tsc` do TypeScript 7. O script de build o
+executa antes do build do Next.js; não remova essa etapa enquanto o Next.js usar
+a API de compatibilidade do TypeScript 6 internamente.
+
+Não há suíte automatizada de testes no estado atual. Para qualquer alteração de código, o mínimo é executar lint e build. Em mudanças visuais ou de interação, valide também `/en`, `/pt`, viewport mobile, menu, tema e reduced motion.
+
+## Mapa da aplicação
+
+### Layout global e providers
+
+`src/app/layout.tsx` carrega as fontes Hanken Grotesk, Space Grotesk e JetBrains Mono e envolve toda a aplicação nesta ordem:
+
+`ThemeProvider → LanguageProvider → LenisProvider → Header/conteúdo/Footer`.
+
+O mesmo layout injeta `BootSplash` e ativa as animações progressivas com a classe `js-anim`. Não introduza lógica que esconda conteúdo de crawlers ou de usuários sem JavaScript.
+
+### Rotas
+
+- `/`: página sem conteúdo, com redirect client-side para `/en` ou `/pt`. A escolha usa `localStorage` e depois `navigator.language`; há fallback em `<noscript>`.
+- `/[lang]`: home localizada. Ordem atual: `Hero → Proof → Geo → Work → Stack → Mentorship`.
+- `/[lang]/about`: página de trajetória pessoal, renderizada por `Roots`.
+- `/[lang]/lab`: índice dos artigos técnicos.
+- `/[lang]/lab/<slug>`: artigo MDX.
+- `/[lang]/work/<slug>`: case study MDX.
+- `/asciiart`: playground técnico não localizado do motor ASCII; não faz parte da navegação principal.
+- `/sitemap.xml`, `/robots.txt` e `/opengraph-image`: assets SEO gerados pelo App Router.
+
+`[lang]/layout.tsx` limita a geração estática a `en` e `pt` via `generateStaticParams`. Em Next 16, os `params` usados neste projeto são `Promise`; mantenha esse contrato nas novas páginas server-side.
+
+### Conteúdo e i18n
+
+A interface usa `CONTENT.en` e `CONTENT.pt` em `src/lib/content.ts`. Componentes client leem o locale com `useLanguage()`, que o deriva do primeiro segmento da URL. O idioma não deve virar apenas estado local: a URL localizada é necessária para navegação, compartilhamento e SEO.
+
+Regras:
+
+- toda copy nova da interface deve ser adicionada aos dois locales;
+- use `localizeHref()` para rotas internas construídas em componentes ou dados;
+- use `swapLocale()` ao preservar o subcaminho durante troca de idioma;
+- não prefixe URLs externas, `mailto:`, `tel:` ou âncoras locais;
+- mantenha textos em PT-BR naturais, não traduções literais do inglês.
+
+Os arquivos MDX atuais têm uma única versão em inglês, compartilhada pelas rotas `/en` e `/pt`. Seus wrappers SEO usam canonical em inglês e alternates para os dois locales. Não prometa tradução do corpo do artigo sem criar um modelo explícito para conteúdo localizado.
+
+### Home e componentes principais
+
+- `src/components/header.tsx`: header fixo, seletor `PT | EN` e menu full-screen único para todos os breakpoints. Escape, mudança de rota, scroll lock e retorno de foco fazem parte do contrato de acessibilidade.
+- `src/components/footer.tsx`: CTA de contato, navegação repetida, links sociais, dois `mailto:` por intenção e seletor de tema de três vias.
+- `src/components/sections/`: seções da home e `Roots`; o barrel `index.ts` expõe apenas componentes em uso.
+- `src/components/ui/`: primitivas pequenas (`Button`, `Eyebrow`, `SectionHead`). Reutilize-as antes de criar variantes isoladas.
+- `src/components/reveal.tsx` e `src/app/template.tsx`: animações progressivas em CSS. O conteúdo permanece visível sem JS.
+- `src/components/boot-splash.tsx`: splash inline de cold load, independente do CSS global.
+
+### Canvas e demos
+
+`src/components/asciiart/` contém o motor Canvas usado pelo hero, mapa e footer. `PointFieldDemo` é a demonstração interativa de 100 mil pontos dentro do case SmartScout.
+
+Cuidados:
+
+- Canvas é decorativo quando a informação já existe semanticamente no HTML.
+- Hero e footer usam cores hardcoded para casar exatamente com os tokens de fundo dos temas; altere ambos juntos se os tokens mudarem.
+- animações e loops devem parar fora da viewport quando aplicável e ser desativados em reduced motion;
+- não mova computação pesada para o caminho crítico da primeira renderização.
+
+### Estilos
+
+`src/app/globals.css` é a implementação visual principal: tokens light/dark, tipografia, layouts, menu, seções, artigos, footer, breakpoints e motion. Tailwind é usado principalmente para utilitários locais e para a tipografia MDX.
+
+Antes de adicionar CSS:
+
+- reutilize tokens existentes em `:root` e `.dark`;
+- preserve os breakpoints relevantes de 1080px, 960px, 720px e 680px;
+- teste larguras próximas de 390px para evitar overflow;
+- inclua estados `:focus-visible` e regras de reduced motion em novas interações;
+- evite criar uma segunda fonte de tokens dentro de componentes.
+
+## Publicação de conteúdo
+
+### Novo artigo do Lab
+
+1. Adicione o item em `src/lib/posts.ts`.
+2. Crie `src/app/[lang]/lab/(posts)/<slug>/page.tsx`.
+3. Crie `content.mdx` ao lado da página.
+4. Registre o caminho manualmente em `PAGES`, dentro de `src/app/sitemap.ts`.
+5. Configure metadata, alternates e `articleLd()` no `page.tsx`.
+
+O `page.tsx` server-side é dono de metadata e JSON-LD; `content.mdx` contém a prosa. Não exporte metadata pelo MDX: o pipeline do Code Hike transforma esse módulo de modo incompatível com essa responsabilidade.
+
+### Novo case study
+
+1. Adicione o item em `src/lib/cases.ts`.
+2. Crie `src/app/[lang]/work/(cases)/<slug>/page.tsx` e `content.mdx`.
+3. Adicione `caseSlug` ao item correspondente de `CONTENT[lang].work.items` nos dois idiomas.
+4. Registre a rota em `src/app/sitemap.ts`.
+5. Configure metadata, alternates e JSON-LD no wrapper server-side.
+
+O índice de posts/cases e o sitemap não fazem descoberta automática. Criar apenas a pasta de rota deixa listagem, links ou SEO incompletos.
+
+### MDX e código
+
+`next.config.mjs` aplica Remark GFM e Code Hike. `src/mdx-components.tsx` mapeia blocos cercados para `src/components/code.tsx`, que faz syntax highlighting durante o build. Componentes interativos podem ser importados no MDX, mas devem respeitar a fronteira client/server.
+
+## SEO e export estático
+
+- `src/app/[lang]/layout.tsx` define metadata localizada da home e injeta JSON-LD de `Person`.
+- Cada artigo/case define metadata e JSON-LD no próprio `page.tsx`.
+- `src/app/sitemap.ts` mantém rotas e hreflang manualmente.
+- `src/lib/structured-data.ts` centraliza os builders de schema.org.
+
+Como o alvo é GitHub Pages, não adicione Route Handlers, Server Actions, cookies, redirects de servidor ou otimização de imagem que exijam runtime. Toda rota nova precisa ser resolvível no build estático.
+
+## Performance e acessibilidade
+
+- Lenis é importado dinamicamente após o primeiro paint e não roda com reduced motion.
+- A entrada de rota é CSS puro. `framer-motion` continua listado no manifest, mas não possui import em `src/`; não o reintroduza no bundle crítico por acidente.
+- Preserve HTML semântico por trás de efeitos Canvas e animações.
+- Controles devem manter label acessível, navegação por teclado, foco visível e hidratação estável.
+- Prefira CSS, Server Components e lazy loading; adicione dependências somente quando o custo estiver justificado.
+
+## Deploy
+
+`.github/workflows/deploy.yml` publica no GitHub Pages em pushes para `master` e por execução manual. O job usa Bun, executa `bun ci`, roda `bun run build` e envia `out/` como artefato.
+
+Se a branch de publicação, o package manager ou a estratégia de export mudar, atualize juntos o workflow, `package.json`, lockfile, README e este documento.
+
+## Divergências conhecidas na documentação/código
+
+- O README ainda cita Framer Motion como solução de animação e Geist como tipografia; o código atual usa animação de rota em CSS e Hanken/Space Grotesk/JetBrains Mono.
+- `framer-motion` permanece como dependência sem uso.
+- `hero.availability` e os estilos `.hero-status` existem, mas o `Hero` atual não renderiza esse status.
+
+Não corrija essas divergências incidentalmente em uma tarefa sem relação. Se a tarefa for de documentação, dependências ou conteúdo, alinhe a fonte de verdade apropriada e remova a divergência de forma explícita.
+
+## Regras de trabalho
+
+- Preserve alterações não relacionadas já presentes no worktree.
+- Use Bun e `bun.lock`; não recrie `package-lock.json`.
+- Evite refactors amplos durante correções pontuais.
+- Mantenha a fronteira de Server e Client Components explícita; adicione `"use client"` apenas onde hooks ou APIs do browser exigirem.
+- Após mudanças estruturais, confira todas as rotas geradas no resumo de `bun run build`.
+- Atualize este `AGENTS.md` quando mudar arquitetura, fluxo de conteúdo, package manager, deploy ou contratos importantes de UI.
