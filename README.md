@@ -11,6 +11,7 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
 
 ## 🛠 Tech Stack
 - **Framework:** [Next.js 16 (App Router)](https://nextjs.org/)
+- **Language:** [TypeScript 7](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
 - **Motion:** [Framer Motion](https://www.framer.com/motion/)
 - **Content:** [MDX](https://mdxjs.com/)
@@ -37,6 +38,8 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
    ```bash
    bun run build
    ```
+   The build starts with an explicit TypeScript 7 type-check. Run only that
+   validation with `bun run typecheck`.
 
 ## 🚢 Deployment
 Deployments are handled automatically via **GitHub Actions** whenever a push is made to the `master` (or `main`) branch. The site is exported as a static site and pushed to the `gh-pages` branch.
