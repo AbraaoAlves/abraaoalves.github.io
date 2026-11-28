@@ -42,6 +42,7 @@ Comandos canônicos:
 ```bash
 bun install --frozen-lockfile
 bun run dev
+bun run test
 bun run typecheck
 bun run lint
 bun run build
@@ -53,7 +54,12 @@ Os scripts de Next usam `--webpack` por compatibilidade com o pipeline MDX/Code 
 executa antes do build do Next.js; não remova essa etapa enquanto o Next.js usar
 a API de compatibilidade do TypeScript 6 internamente.
 
-Não há suíte automatizada de testes no estado atual. Para qualquer alteração de código, o mínimo é executar lint e build. Em mudanças visuais ou de interação, valide também `/en`, `/pt`, viewport mobile, menu, tema e reduced motion.
+A suíte automatizada usa o test runner nativo do Bun. Os testes de i18n em
+`tests/i18n.test.mjs` cobrem a detecção inicial do idioma e garantem que o
+redirect da raiz continue montado no layout global. Para qualquer alteração de
+código, o mínimo é executar testes, lint e build. Em mudanças visuais ou de
+interação, valide também `/en`, `/pt`, viewport mobile, menu, tema e reduced
+motion.
 
 ## Mapa da aplicação
 
@@ -61,18 +67,20 @@ Não há suíte automatizada de testes no estado atual. Para qualquer alteraçã
 
 `src/app/layout.tsx` carrega as fontes Hanken Grotesk, Space Grotesk e JetBrains Mono e envolve toda a aplicação nesta ordem:
 
-`ThemeProvider → LanguageProvider → LenisProvider → Header/conteúdo/Footer`.
+`ThemeProvider → LanguageProvider → LenisProvider → conteúdo/Footer`.
 
 O mesmo layout injeta `BootSplash` e ativa as animações progressivas com a classe `js-anim`. Não introduza lógica que esconda conteúdo de crawlers ou de usuários sem JavaScript.
 
 ### Rotas
 
+**Estado v1 (cartão de contato):** o site publicado é só o cartão renderizado pelo `Footer`. O `Header` está comentado em `src/app/layout.tsx`, `[lang]/page.tsx` e `not-found.tsx` retornam `null`, o nome no cartão é o `<h1>` da página e o `.footer` ocupa a viewport (`flex: 1`). As rotas About, Lab e Work estão guardadas nas pastas privadas `src/app/[lang]/_about`, `_lab` e `_work`, que o App Router ignora, e saíram do sitemap. Para reativá-las, renomeie cada pasta sem o `_`, devolva os caminhos ao `PAGES` do sitemap e restaure o `Header` (com `pt-16` no wrapper) e a home completa, rebaixando o `<h1>` do footer para `<p>`.
+
 - `/`: página sem conteúdo, com redirect client-side para `/en` ou `/pt`. A escolha usa `localStorage` e depois `navigator.language`; há fallback em `<noscript>`.
-- `/[lang]`: home localizada. Ordem atual: `Hero → Proof → Geo → Work → Stack → Mentorship`.
-- `/[lang]/about`: página de trajetória pessoal, renderizada por `Roots`.
-- `/[lang]/lab`: índice dos artigos técnicos.
-- `/[lang]/lab/<slug>`: artigo MDX.
-- `/[lang]/work/<slug>`: case study MDX.
+- `/[lang]`: home localizada. Na v1 mostra só o cartão. Ordem da home completa: `Hero → Proof → Geo → Work → Stack → Mentorship`.
+- `/[lang]/about`: página de trajetória pessoal, renderizada por `Roots` (desativada na v1).
+- `/[lang]/lab`: índice dos artigos técnicos (desativado na v1).
+- `/[lang]/lab/<slug>`: artigo MDX (desativado na v1).
+- `/[lang]/work/<slug>`: case study MDX (desativado na v1).
 - `/asciiart`: playground técnico não localizado do motor ASCII; não faz parte da navegação principal.
 - `/sitemap.xml`, `/robots.txt` e `/opengraph-image`: assets SEO gerados pelo App Router.
 
@@ -95,7 +103,8 @@ Os arquivos MDX atuais têm uma única versão em inglês, compartilhada pelas r
 ### Home e componentes principais
 
 - `src/components/header.tsx`: header fixo, seletor `PT | EN` e menu full-screen único para todos os breakpoints. Escape, mudança de rota, scroll lock e retorno de foco fazem parte do contrato de acessibilidade.
-- `src/components/footer.tsx`: CTA de contato, navegação repetida, links sociais, dois `mailto:` por intenção e seletor de tema de três vias.
+- `src/components/footer.tsx`: CTA de contato, navegação repetida, links sociais e dois `mailto:` por intenção.
+- `src/components/theme-toggle.tsx`: switch no rodapé, com sol/lua deslizantes junto da transição circular de cor da página. Sem escolha salva, o tema inicial segue o sistema; o controle alterna entre claro e escuro.
 - `src/components/sections/`: seções da home e `Roots`; o barrel `index.ts` expõe apenas componentes em uso.
 - `src/components/ui/`: primitivas pequenas (`Button`, `Eyebrow`, `SectionHead`). Reutilize-as antes de criar variantes isoladas.
 - `src/components/reveal.tsx` e `src/app/template.tsx`: animações progressivas em CSS. O conteúdo permanece visível sem JS.
