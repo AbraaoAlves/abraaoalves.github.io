@@ -34,7 +34,12 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
    ```
    *Note: Using `--webpack` flag in the script for MDX plugin compatibility.*
 
-3. Build for production (Static Export):
+3. Run the automated tests:
+   ```bash
+   bun run test
+   ```
+
+4. Build for production (Static Export):
    ```bash
    bun run build
    ```
