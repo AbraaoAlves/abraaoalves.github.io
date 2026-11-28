@@ -19,7 +19,8 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const meta = CONTENT[lang].meta;
   return {
-    title: { default: meta.title, template: "%s | Abraão Alves" },
+    // `absolute` keeps the root layout template from appending the name twice.
+    title: { absolute: meta.title, template: "%s | Abraão Alves" },
     description: meta.description,
     alternates: {
       canonical: `/${lang}`,
