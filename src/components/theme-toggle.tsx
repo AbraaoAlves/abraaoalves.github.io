@@ -1,61 +1,66 @@
 "use client";
 
 import * as React from "react";
-import { Monitor, Sun, Moon } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useLanguage } from "./language-provider";
+import { CONTENT } from "@/lib/content";
 
-const themeOptions = [
-  { value: "system", label: "System", Icon: Monitor },
-  { value: "light", label: "Light", Icon: Sun },
-  { value: "dark", label: "Dark", Icon: Moon },
-] as const;
-
-/**
- * Three-way theme toggle (System / Light / Dark) with a circular View-Transition
- * wipe from the click point. Lives in the footer (keeps the theme
- * switch there) — positioning is left to the parent via `className`.
- */
+/** Two-state switch. With no saved choice, next-themes follows the OS. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const { theme, resolvedTheme, setTheme } = useTheme();
-  const { mounted } = useLanguage();
+  const { resolvedTheme, setTheme } = useTheme();
+  const { lang, mounted } = useLanguage();
+  const isDark = resolvedTheme === "dark";
+  const pending = React.useRef(false);
 
-  // Circular clip-path wipe from the click point.
-  const changeTheme = (value: string, ev: React.MouseEvent) => {
-    const nextResolved =
-      value === "system"
-        ? window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"
-        : value;
+  const changeTheme = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (pending.current) return;
+
+    const next = isDark ? "light" : "dark";
+    const button = event.currentTarget;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rect = button.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
 
     const apply = () => {
-      document.documentElement.classList.toggle("dark", nextResolved === "dark");
-      setTheme(value);
+      document.documentElement.classList.toggle("dark", next === "dark");
+      setTheme(next);
     };
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const startVT = (
       document as Document & {
         startViewTransition?: (cb: () => void) => {
           ready: Promise<void>;
+          finished: Promise<void>;
           skipTransition: () => void;
         };
       }
     ).startViewTransition;
 
-    if (!startVT || reduced || nextResolved === resolvedTheme) {
+    if (!startVT || reduced) {
       apply();
+      if (!reduced) {
+        const thumb = button.querySelector<HTMLElement>(".theme-toggle__thumb");
+        const sun = button.querySelector<SVGSVGElement>(".theme-toggle__sun");
+        const moon = button.querySelector<SVGSVGElement>(".theme-toggle__moon");
+        const from = isDark ? 28 : 0;
+        const to = isDark ? 0 : 28;
+        const timing = { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" };
+        thumb?.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], timing);
+        sun?.animate([{ opacity: isDark ? 0 : 1 }, { opacity: isDark ? 1 : 0 }], timing);
+        moon?.animate([{ opacity: isDark ? 1 : 0 }, { opacity: isDark ? 0 : 1 }], timing);
+      }
       return;
     }
 
-    const x = ev.clientX || window.innerWidth - 56;
-    const y = ev.clientY || window.innerHeight - 40;
+    pending.current = true;
     const endR = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
     );
     const vt = startVT.call(document, apply);
+    vt.finished.finally(() => { pending.current = false; }).catch(() => {});
     vt.ready
       .then(() => {
         const anim = document.documentElement.animate(
@@ -71,29 +76,27 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
             pseudoElement: "::view-transition-new(root)",
           }
         );
-        const guard = setTimeout(() => {
+        const guard = window.setTimeout(() => {
           try { vt.skipTransition(); } catch { /* ignore */ }
         }, 900);
-        anim.finished.then(() => clearTimeout(guard)).catch(() => {});
+        anim.finished.then(() => window.clearTimeout(guard)).catch(() => {});
       })
       .catch(() => {});
   };
 
   return (
-    <div className={`theme-toggle${className ? ` ${className}` : ""}`} role="group" aria-label="Theme">
-      {themeOptions.map(({ value, label, Icon }) => (
-        <button
-          key={value}
-          type="button"
-          className="theme-opt"
-          aria-pressed={mounted && theme === value}
-          aria-label={`${label} theme`}
-          title={`${label} theme`}
-          onClick={(e) => changeTheme(value, e)}
-        >
-          <Icon aria-hidden="true" />
-        </button>
-      ))}
-    </div>
+    <button
+      type="button"
+      className={`theme-toggle${className ? ` ${className}` : ""}`}
+      role="switch"
+      aria-label={CONTENT[lang].theme.label}
+      aria-checked={mounted && isDark}
+      onClick={changeTheme}
+    >
+      <span className="theme-toggle__thumb" aria-hidden="true">
+        <Sun className="theme-toggle__sun" strokeWidth={2} />
+        <Moon className="theme-toggle__moon" strokeWidth={2} />
+      </span>
+    </button>
   );
 }
