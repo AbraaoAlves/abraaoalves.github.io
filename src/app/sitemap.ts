@@ -7,14 +7,9 @@ const BASE = "https://abraaoalves.github.io";
 // One logical page → one entry per locale, cross-linked with hreflang so Google
 // indexes both languages. `x-default` points at the canonical (English) URL.
 const PAGES: { path: string; changeFrequency: "monthly" | "weekly" | "yearly"; priority: number }[] = [
+  // v1 publishes only the home card; about/lab/work live in private
+  // `_about`/`_lab`/`_work` folders until they return.
   { path: "", changeFrequency: "monthly", priority: 1 },
-  { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/lab", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/lab/the-goto-lesson", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/lab/rendering-100k-points", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/lab/aurelia-to-react", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/work/smartscout-geospatial", changeFrequency: "yearly", priority: 0.7 },
-  { path: "/work/notasocial", changeFrequency: "yearly", priority: 0.6 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
