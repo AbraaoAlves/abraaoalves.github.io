@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useTheme } from "next-themes";
 import { AsciiArtCanvas } from "./asciiart";
 import { Reveal } from "./reveal";
@@ -9,7 +8,6 @@ import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useLanguage } from "./language-provider";
 import { CONTENT, SOCIALS } from "@/lib/content";
-import { localizeHref } from "@/lib/i18n";
 
 const EMAIL = "abraao.teodosio@gmail.com";
 
@@ -26,7 +24,6 @@ const LOGO_DARK = "#e7e9e9";
  * and the editorial spotlight — hovering any link dims everything else.
  */
 export function Footer() {
-  const year = new Date().getFullYear();
   const { resolvedTheme } = useTheme();
   const { lang } = useLanguage();
   const t = CONTENT[lang].contact;
@@ -54,7 +51,13 @@ export function Footer() {
 
           <div className="foot-hero-text">
             <Eyebrow>{t.eyebrow}</Eyebrow>
-            <p className="foot-cta">{t.cta}</p>
+            <div>
+              {/* The card is the whole v1 page, so the name is its h1. Demote
+                  to <p> when the Header/home sections return. */}
+              <h1 className="foot-cta">Abraão Alves</h1>
+              <p className="foot-role">{t.role}</p>
+            </div>
+            <p className="foot-sub">{t.cta}</p>
             {/* Dual-intent: let recruiters and project leads self-identify so
                 the email lands pre-triaged (distinct mailto subjects). */}
             <div className="btn-row">
@@ -77,7 +80,7 @@ export function Footer() {
         </Reveal>
 
         <div className="foot-cols">
-          <Reveal className="foot-col">
+          {/* <Reveal className="foot-col">
             <h5>{t.navH}</h5>
             <ul>
               {t.navLinks.map(([label, href]) => (
@@ -86,7 +89,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </Reveal> */}
 
           <Reveal className="foot-col" delay={0.06}>
             <h5>{t.connectH}</h5>
@@ -117,10 +120,10 @@ export function Footer() {
           <ThemeToggle className="foot-theme" />
         </div>
 
-        <div className="foot-bottom">
-          <span className="c">© {year} Abraão Alves</span>
+        {/* <div className="foot-bottom">
+          <span className="c">© {new Date().getFullYear()} Abraão Alves</span>
           <span className="v">V2.0</span>
-        </div>
+        </div> */}
       </div>
     </footer>
   );

@@ -641,45 +641,99 @@ html.menu-open {
 }
 
 /* =========================================================================
-   Theme toggle (System / Light / Dark) — reusable; lives in the footer
+   Theme toggle — slide switch in the footer, with a changing sun / moon icon
    ========================================================================= */
 .theme-toggle {
     display: inline-flex;
-    gap: 1px;
+    align-items: center;
+    width: 72px;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--bg-2);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.2s ease;
 }
-.theme-opt {
-    width: 30px;
-    height: 30px;
+.theme-toggle:hover {
+    box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--fg) 35%, transparent);
+}
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+.theme-toggle__thumb {
+    position: relative;
     display: grid;
     place-items: center;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    color: var(--fg-3);
-    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--fg);
+    color: var(--bg);
+    transform: translateX(0);
+    view-transition-name: theme-thumb;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dark .theme-toggle__thumb {
+    transform: translateX(28px);
+}
+.theme-toggle__sun,
+.theme-toggle__moon {
+    position: absolute;
+    width: 18px;
+    height: 18px;
     transition:
-        color 0.2s,
-        border-color 0.2s,
-        background 0.2s;
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.theme-opt:hover {
-    color: var(--fg-1);
+.theme-toggle__sun {
+    opacity: 1;
+    transform: rotate(0) scale(1);
 }
-.theme-opt[aria-pressed="true"] {
-    color: var(--fg);
-    border-color: var(--line-2);
-    background: color-mix(in srgb, var(--fg) 8%, transparent);
+.theme-toggle__moon {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.45);
 }
-.theme-opt svg {
-    width: 15px;
-    height: 15px;
+.dark .theme-toggle__sun {
+    opacity: 0;
+    transform: rotate(70deg) scale(0.45);
 }
-
-/* Footer placement: right-aligned, just above the © / version strip. */
+.dark .theme-toggle__moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+::view-transition-group(theme-thumb) {
+    animation-duration: 0.28s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(theme-thumb),
+::view-transition-new(theme-thumb) {
+    animation-duration: 0.28s;
+}
+/* Original placement: right-aligned above the footer's bottom strip. */
 .foot-theme {
     position: absolute;
     right: 0;
     bottom: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(theme-thumb),
+    ::view-transition-old(theme-thumb),
+    ::view-transition-new(theme-thumb) {
+        animation-duration: 0s !important;
+    }
+    .theme-toggle,
+    .theme-toggle__thumb,
+    .theme-toggle__sun,
+    .theme-toggle__moon {
+        transition: none;
+    }
 }
 
 /* =========================================================================
@@ -1375,6 +1429,12 @@ html.menu-open {
    logo backdrop and an editorial hover spotlight.
    ========================================================================= */
 .footer {
+    /* v1: the footer is the whole page — fill the viewport below any content
+       and center the card vertically. */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     position: relative;
     padding: var(--sec) 0 40px;
     z-index: 2;
@@ -1400,6 +1460,7 @@ html.menu-open {
     );
 }
 .footer .wrap {
+    width: 100%;
     position: relative;
     z-index: 1;
 }
@@ -1440,6 +1501,17 @@ html.menu-open {
     max-width: 15ch;
     color: var(--fg);
 }
+.foot-role {
+    margin-top: 12px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(18px, 2.2vw, 26px);
+    letter-spacing: -0.01em;
+    color: var(--fg-2);
+}
+.foot-sub {
+    color: var(--fg);
+}
 .footer .eyebrow {
     color: var(--fg-2);
 }
@@ -1452,8 +1524,9 @@ html.menu-open {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(24px, 3vw, 48px);
+    /* No divider while the © / version strip (.foot-bottom) is hidden in v1;
+       restore border-bottom: 1px solid var(--footer-line) together with it. */
     padding-bottom: clamp(40px, 5vw, 64px);
-    border-bottom: 1px solid var(--footer-line);
 }
 .foot-col h5 {
     font-family: var(--font-mono);
@@ -1602,7 +1675,6 @@ html.menu-open {
     .foot-cols {
         grid-template-columns: 1fr;
     }
-    /* Single column: pull the theme switch back into flow, right-aligned. */
     .foot-theme {
         position: static;
         justify-self: end;
@@ -1611,10 +1683,10 @@ html.menu-open {
     .foot-hero {
         min-height: 0;
     }
+    /* The ASCII mark needs ~360px to draw a whole "A" at its fixed font size;
+       narrower, it crops into a fragment behind the copy. It is decorative. */
     .foot-logo-bg {
-        width: 56vw;
-        right: -8%;
-        opacity: 0.3;
+        display: none;
     }
 }
 

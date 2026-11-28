@@ -8,6 +8,7 @@ import type { Lang } from "@/components/language-provider";
 export type LangContent = {
   /** Accessible labels for the menu button (the nav items come from contact.navLinks). */
   nav: { menu: string; close: string };
+  theme: { label: string };
   hero: {
     eyebrow: string;
     lead: string;
@@ -78,7 +79,10 @@ export type LangContent = {
     soon: string;
   };
   contact: {
+    /** Greeting above the name on the contact card. */
     eyebrow: string;
+    /** Role line under the name. */
+    role: string;
     cta: string;
     /** Dual-intent CTAs: recruiters vs. project/partner inquiries. The *Subject
      *  strings pre-fill the mailto subject so Abraão can triage his inbox. */
@@ -98,6 +102,7 @@ export type LangContent = {
 export const CONTENT: Record<Lang, LangContent> = {
   en: {
     nav: { menu: "Menu", close: "Close" },
+    theme: { label: "Dark mode" },
     hero: {
       eyebrow: "FULL-STACK · SOFTWARE · ENGINEER",
       lead: "Building software that lasts with since 2008.",
@@ -324,8 +329,9 @@ export const CONTENT: Record<Lang, LangContent> = {
       soon: "In draft",
     },
     contact: {
-      eyebrow: "CONTACT",
-      cta: "Let’s build something that lasts.",
+      eyebrow: "Hello, I’m",
+      role: "Full-Stack Software Engineer",
+      cta: "Let’s build something together!",
       hireLabel: "I’m hiring",
       hireSubject: "Hiring Abraão — let’s talk",
       projectLabel: "I have a project",
@@ -350,8 +356,9 @@ export const CONTENT: Record<Lang, LangContent> = {
 
   pt: {
     nav: { menu: "Menu", close: "Fechar" },
+    theme: { label: "Modo escuro" },
     hero: {
-      eyebrow: "STAFF ENGINEER · ARQUITETO · MENTOR",
+      eyebrow: "FULL-STACK · ENGENHEIRO · DE SOFTWARE",
       lead: "Software que não envelhece — dezoito anos de engenharia de alto impacto, arquitetura e mentoria.",
       meta: ["Brasil", "Remoto", "Inglês fluente"],
       availability: "Aberto a vagas Staff / Principal e projetos selecionados",
@@ -573,8 +580,9 @@ export const CONTENT: Record<Lang, LangContent> = {
       soon: "Rascunho",
     },
     contact: {
-      eyebrow: "CONTATO",
-      cta: "Vamos construir algo que dure de verdade.",
+      eyebrow: "Olá, eu sou",
+      role: "Engenheiro de Software Full-Stack",
+      cta: "Vamos construir algo juntos!",
       hireLabel: "Estou contratando",
       hireSubject: "Contratação — vamos conversar",
       projectLabel: "Tenho um projeto",
@@ -603,5 +611,4 @@ export const SOCIALS: { label: string; href: string }[] = [
   { label: "GitHub", href: "https://github.com/abraaoalves" },
   { label: "Stack Overflow", href: "https://stackoverflow.com/users/815478" },
   { label: "X", href: "https://x.com/abraao4lves" },
-  { label: "CodePen", href: "https://codepen.io/AbraaoAlves" },
-];
+ ];
