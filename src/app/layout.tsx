@@ -4,7 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { LenisProvider } from "@/components/lenis-provider";
-import { Header } from "@/components/header";
+// import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { BootSplash } from "@/components/boot-splash";
 
@@ -86,11 +86,10 @@ export default function RootLayout({
           <LanguageProvider>
             <LenisProvider>
               <div className="app-layer flex flex-1 flex-col">
-                <Header />
-                {/* pt-16 clears the fixed 64px nav for every route. */}
-                <div className="flex flex-1 flex-col pt-16">
-                  {children}
-                </div>
+                {/* v1 ships as a single contact card (the Footer). Restore the
+                    Header — and pt-16 on the wrapper below — with the full home. */}
+                {/* <Header /> */}
+                <div className="flex flex-col">{children}</div>
                 <Footer />
               </div>
             </LenisProvider>
