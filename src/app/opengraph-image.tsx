@@ -23,7 +23,7 @@ export default function OgImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#abafb1", textTransform: "uppercase" }}>
-          Staff Engineer · Architect · Mentor
+          Full-Stack · Software · Engineer
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 150, fontWeight: 900, lineHeight: 1, letterSpacing: -4 }}>ABRAÃO</div>

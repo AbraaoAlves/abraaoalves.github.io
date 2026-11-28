@@ -12,9 +12,9 @@ export const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Abraão Alves",
-  jobTitle: "Staff Software Engineer",
+  jobTitle: "Full-Stack Software Engineer",
   description:
-    "Staff engineer, architect, and mentor — 18+ years building software that lasts, from geospatial systems to AI infrastructure.",
+    "Full-stack software engineer and mentor — 18+ years building software that lasts, from geospatial systems to AI infrastructure.",
   url: SITE,
   sameAs: SOCIALS.map((s) => s.href),
   knowsLanguage: ["en", "pt-BR"],
