@@ -34,11 +34,10 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
       - name: Setup Pages
+        # No static_site_generator injection: it writes a next.config.js that
+        # shadows next.config.mjs and drops `output: "export"`. Our config
+        # already exports statically, and the custom domain needs no basePath.
         uses: actions/configure-pages@v4
-        with:
-          # Automatically inject basePath in your Next.js config file, and a
-          # can-be-produced static export image optimization loader
-          static_site_generator: next
       - name: Install dependencies
         run: bun ci
       - name: Build with Next.js
