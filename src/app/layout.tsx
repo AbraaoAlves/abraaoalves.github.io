@@ -51,7 +51,6 @@ export const metadata: Metadata = {
   },
   robots: {
     index: true,
-    follow: true,
   }
 };
 
@@ -67,7 +66,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       {/* Background/foreground come from the token system in globals.css. */}
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-dvh flex flex-col">
         {/* Arm scroll-reveal before paint. `.reveal` is visible by default; this
             adds the hidden start state, so content shows if JS never runs. */}
         <script
