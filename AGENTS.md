@@ -8,7 +8,7 @@ Use Bun and `bun.lock`.
 
 - `bun install --frozen-lockfile` installs dependencies.
 - `bun run dev` starts the local server.
-- `bun run test` runs `tests/` with Bun's test runner.
+- `bun run test` runs `tests/` with Bun's test runner. `tests/boot-splash.test.mjs` drives a local Chrome against `out/`, so run it after `build`; it skips with a warning when `out/` or Chrome is missing.
 - `bun run lint` and `bun run typecheck` run one step each.
 - `bun run build` runs the typecheck and builds into `out/`. After a structural change, check the routes in the build summary.
 

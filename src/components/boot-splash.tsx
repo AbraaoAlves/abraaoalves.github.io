@@ -1,30 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 /**
- * Cold-load splash for slow connections. Client components are still
- * server-rendered into the static HTML, so this paints on the first byte —
- * before React hydrates and before the ~190KB JS baseline finishes downloading.
- * Once React mounts on a localized route it fades out, handing off to the real
- * content. On `/`, it stays visible until the client redirect reaches `/en` or
- * `/pt`, avoiding a flash of the empty redirect shell.
+ * Splash for the locale-less root `/`. That page has no content of its own and
+ * forwards to `/en` or `/pt` once JS runs, so the splash hides everything from
+ * the first byte until the redirect lands; then the pathname changes and it
+ * unmounts. Localized pages do NOT render it: their static HTML is the content
+ * and must paint on the first byte.
+ *
+ * It lives in the root layout, outside `template.tsx`: the template's entrance
+ * animates `transform`, which would trap this `position: fixed` overlay inside
+ * the (empty) page box and paint it under the card.
  *
  * Self-contained: the CSS is inlined and uses hardcoded palette hexes (not the
  * globals.css tokens) so it renders correctly even if that stylesheet hasn't
  * loaded yet. Theme follows next-themes' pre-paint `.dark` class, with a
  * prefers-color-scheme fallback. The logo is a monochrome (currentColor)
  * version of the site mark. Under `<noscript>` the splash is hidden so no-JS
- * visitors and crawlers see the real content beneath it.
+ * visitors and crawlers see the language links beneath it.
  */
 const BOOT_CSS = `
 #boot-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;
-  justify-content:center;background:#f6f5f2;color:#1d2022;
-  transition:opacity .45s ease;will-change:opacity}
+  justify-content:center;background:#f6f5f2;color:#1d2022}
 @media (prefers-color-scheme:dark){#boot-splash{background:#0b0c0d;color:#e7e9e9}}
 :root.dark #boot-splash{background:#0b0c0d;color:#e7e9e9}
 :root:not(.dark) #boot-splash{background:#f6f5f2;color:#1d2022}
-#boot-splash.is-hidden{opacity:0;pointer-events:none;visibility:hidden}
 #boot-splash .bs-inner{display:flex;flex-direction:column;align-items:center;gap:18px}
 #boot-splash svg{width:84px;height:84px;display:block}
 #boot-splash .bs-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -35,17 +36,7 @@ const BOOT_CSS = `
 `;
 
 export function BootSplash() {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setVisible(false);
-    });
-
-    return () => cancelAnimationFrame(frame);
-  }, [setVisible]);
-
-  if (!visible) return null;
+  if (usePathname() !== "/") return null;
 
   return (
     <>

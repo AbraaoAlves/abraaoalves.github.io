@@ -74,7 +74,8 @@ export default function RootLayout({
             __html: "try{document.documentElement.classList.add('js-anim')}catch(e){}",
           }}
         />
-        {/* Cold-load splash — paints on first byte, fades out after hydration. */}
+        {/* Splash for `/` only, until the locale redirect lands. Kept outside
+            the template's transformed wrapper so it covers the viewport. */}
         <BootSplash />
         <ThemeProvider
           attribute="class"
