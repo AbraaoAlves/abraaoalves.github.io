@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Legacy static page served as-is, with vendored jQuery/Bootstrap.
+    "public/notasocial2014/**",
   ]),
 ]);
 
