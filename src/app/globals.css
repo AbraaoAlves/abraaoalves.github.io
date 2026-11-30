@@ -1682,11 +1682,13 @@ html.menu-open {
     }
     .foot-hero {
         min-height: 0;
+        flex-direction: column;
+        align-items: stretch;
     }
-    /* The ASCII mark needs ~360px to draw a whole "A" at its fixed font size;
-       narrower, it crops into a fragment behind the copy. It is decorative. */
+
     .foot-logo-bg {
-        display: none;
+      position: absolute; top: -40px; right: -90px; transform: none;
+      width: min(78vw, 300px); margin: 0 auto 8px;
     }
 }
 
