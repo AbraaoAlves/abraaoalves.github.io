@@ -1654,6 +1654,8 @@ html.menu-open {
 .footer
     :is(
         .foot-cta,
+        .foot-sub,
+        .foot-sub .foot-ink,
         .foot-col h5,
         .foot-col a,
         .foot-bottom .c,
@@ -1665,6 +1667,8 @@ html.menu-open {
 .footer:has(a:hover)
     :is(
         .foot-cta,
+        .foot-sub,
+        .foot-sub .foot-ink,
         .foot-col h5,
         .foot-col a,
         .foot-col a .ext,
