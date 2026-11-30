@@ -13,7 +13,7 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
 - **Framework:** [Next.js 16 (App Router)](https://nextjs.org/)
 - **Language:** [TypeScript 7](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **Motion:** [Framer Motion](https://www.framer.com/motion/)
+- **Motion:** CSS animations and [Lenis](https://lenis.darkroom.engineering/) smooth scroll
 - **Content:** [MDX](https://mdxjs.com/)
 - **Typography:** Geist & Geist Mono
 

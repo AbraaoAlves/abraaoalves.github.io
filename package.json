@@ -19,7 +19,6 @@
     "@types/mdx": "2.0.14",
     "clsx": "2.1.1",
     "codehike": "1.1.0",
-    "framer-motion": "14.14.0",
     "lenis": "1.3.29",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
