@@ -32,6 +32,7 @@ To bring a route back: rename its folder without the `_`, return its path to `PA
 | Article and case indexes                | `src/lib/posts.ts`, `src/lib/cases.ts`            |
 | Canvas engine (hero, map, footer)       | `src/components/asciiart/`                        |
 | Deploy                                  | `.github/workflows/deploy.yml`                    |
+| Custom domain and legacy pages          | `public/CNAME`, `public/notasocial2014/` (kept online as-is, outside the app) |
 
 ## Rules
 
