@@ -1,8 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useTheme } from "next-themes";
 import { AsciiArtCanvas } from "./asciiart";
-import { Reveal } from "./reveal";
 import { Eyebrow } from "./ui/eyebrow";
 import { ThemeToggle } from "./theme-toggle";
 import { useLanguage } from "./language-provider";
@@ -31,7 +31,7 @@ export function Footer() {
   return (
     <footer className="footer" id="contact">
       <div className="wrap">
-        <Reveal className="foot-hero">
+        <div className="enter foot-hero">
           <div className="foot-logo-bg" aria-hidden="true">
             <AsciiArtCanvas
               art="logo"
@@ -68,7 +68,7 @@ export function Footer() {
               )}
             </p>
           </div>
-        </Reveal>
+        </div>
 
         <div className="foot-cols">
           {/* <Reveal className="foot-col">
@@ -80,9 +80,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </Reveal> */}
+          </div> */}
 
-          <Reveal className="foot-col" delay={0.06}>
+          <div className="enter foot-col" style={{ "--enter-delay": "60ms" } as CSSProperties}>
             <h5>{t.connectH}</h5>
             <ul>
               {SOCIALS.map((s) => (
@@ -93,9 +93,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
-          <Reveal className="foot-col" delay={0.12}>
+          <div className="enter foot-col" style={{ "--enter-delay": "120ms" } as CSSProperties}>
             <h5>{t.emailH}</h5>
             <ul>
               <li>
@@ -104,7 +104,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-          </Reveal>
+          </div>
 
           {/* Theme switch lives in the footer, minimalist style — right-aligned,
               just above the © / version strip. */}

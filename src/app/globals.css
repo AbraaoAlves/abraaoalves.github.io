@@ -1751,6 +1751,7 @@ html.menu-open {
 
     .foot-logo-bg {
       position: absolute; top: -40px; right: -90px; transform: none;
+      opacity: .2;
       width: min(78vw, 300px); margin: 0 auto 8px;
     }
 }
@@ -1786,6 +1787,29 @@ html.menu-open {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+}
+
+/* =========================================================================
+   Enter — first-screen entrance, pure CSS: it starts with the first paint, so
+   above-the-fold content never waits for hydration (Reveal does, through its
+   IntersectionObserver). Gated on .js-anim, so no-JS visitors see the content
+   as-is; `backwards` leaves no transform once finished. Stagger with
+   --enter-delay. Off under reduced-motion.
+   ========================================================================= */
+.js-anim .enter {
+    animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--enter-delay, 0s)
+        backwards;
+}
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js-anim .enter {
+        animation: none;
+    }
 }
 
 /* =========================================================================
