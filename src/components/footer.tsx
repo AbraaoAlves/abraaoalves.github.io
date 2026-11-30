@@ -4,7 +4,6 @@ import { useTheme } from "next-themes";
 import { AsciiArtCanvas } from "./asciiart";
 import { Reveal } from "./reveal";
 import { Eyebrow } from "./ui/eyebrow";
-import { Button } from "./ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { useLanguage } from "./language-provider";
 import { CONTENT, SOCIALS } from "@/lib/content";
@@ -58,24 +57,6 @@ export function Footer() {
               <p className="foot-role">{t.role}</p>
             </div>
             <p className="foot-sub">{t.cta}</p>
-            {/* Dual-intent: let recruiters and project leads self-identify so
-                the email lands pre-triaged (distinct mailto subjects). */}
-            <div className="btn-row">
-              <Button
-                href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.hireSubject)}`}
-                variant="primary"
-                arrow
-              >
-                {t.hireLabel}
-              </Button>
-              <Button
-                href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.projectSubject)}`}
-                variant="ghost"
-                arrow
-              >
-                {t.projectLabel}
-              </Button>
-            </div>
           </div>
         </Reveal>
 
