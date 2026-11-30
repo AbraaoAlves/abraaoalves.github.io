@@ -5,6 +5,10 @@ import type { Lang } from "@/components/language-provider";
  * `useLanguage()` → CONTENT[lang]. SOCIALS is language-independent and uses
  * real profile URLs.
  */
+/** Color family for a highlighted word; maps to the `--ink-*` tokens. */
+export type CtaTone = "software" | "product" | "community";
+export type CtaPart = string | { text: string; tone: CtaTone };
+
 export type LangContent = {
   /** Accessible labels for the menu button (the nav items come from contact.navLinks). */
   nav: { menu: string; close: string };
@@ -83,7 +87,8 @@ export type LangContent = {
     eyebrow: string;
     /** Role line under the name. */
     role: string;
-    cta: string;
+    /** Invitation under the role. Tagged words get the tone's gradient ink. */
+    cta: CtaPart[];
     navH: string;
     connectH: string;
     emailH: string;
@@ -325,7 +330,15 @@ export const CONTENT: Record<Lang, LangContent> = {
     contact: {
       eyebrow: "Hello, I’m",
       role: "Full-Stack Software Engineer",
-      cta: "I love to build software, products and communities. If you need help with any of them, let’s talk.",
+      cta: [
+        "I love to build ",
+        { text: "software", tone: "software" },
+        ", ",
+        { text: "products", tone: "product" },
+        " and ",
+        { text: "communities", tone: "community" },
+        ". If you need help with any of them, let’s talk.",
+      ],
       navH: "Navigate",
       connectH: "Connect",
       emailH: "Email",
@@ -572,7 +585,15 @@ export const CONTENT: Record<Lang, LangContent> = {
     contact: {
       eyebrow: "Olá, eu sou",
       role: "Engenheiro de Software Full-Stack",
-      cta: "Adoro construir software, produtos e comunidades. Se precisar de ajuda com algum deles, vamos conversar.",
+      cta: [
+        "Adoro construir ",
+        { text: "software", tone: "software" },
+        ", ",
+        { text: "produtos", tone: "product" },
+        " e ",
+        { text: "comunidades", tone: "community" },
+        ". Se precisar de ajuda com algum deles, vamos conversar.",
+      ],
       navH: "Navegar",
       connectH: "Conectar",
       emailH: "Email",

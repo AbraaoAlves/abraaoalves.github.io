@@ -56,7 +56,17 @@ export function Footer() {
               <h1 className="foot-cta">Abraão Alves</h1>
               <p className="foot-role">{t.role}</p>
             </div>
-            <p className="foot-sub">{t.cta}</p>
+            <p className="foot-sub">
+              {t.cta.map((part, i) =>
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  <span key={i} className={`foot-ink foot-ink--${part.tone}`}>
+                    {part.text}
+                  </span>
+                )
+              )}
+            </p>
           </div>
         </Reveal>
 

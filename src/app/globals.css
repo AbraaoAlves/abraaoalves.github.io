@@ -58,6 +58,15 @@
     --ascii-fg-default: #1d2022;
     --footer-bg: #e8e5dc; /* distinct warm panel on the light page */
     --footer-line: rgba(20, 22, 24, 0.12);
+    /* footer color: ambient glows + gradient ink on the CTA words (AA on --footer-bg) */
+    --glow-cool: rgba(160, 190, 255, 0.55);
+    --glow-warm: rgba(150, 230, 200, 0.5);
+    --ink-software-a: #1d5fd1;
+    --ink-software-b: #6d35d6;
+    --ink-product-a: #c2410c;
+    --ink-product-b: #be185d;
+    --ink-community-a: #047857;
+    --ink-community-b: #155e75;
     --shadow:
         0 1px 0 rgba(255, 255, 255, 0.6) inset,
         0 24px 50px -34px rgba(20, 22, 24, 0.35);
@@ -101,6 +110,14 @@
     --ascii-fg-default: #e7e9e9;
     --footer-bg: #15171a;
     --footer-line: rgba(255, 255, 255, 0.13);
+    --glow-cool: rgba(60, 90, 200, 0.35);
+    --glow-warm: rgba(20, 140, 110, 0.3);
+    --ink-software-a: #7fb2ff;
+    --ink-software-b: #c4a1ff;
+    --ink-product-a: #ffb36b;
+    --ink-product-b: #ff7eb6;
+    --ink-community-a: #6ee7b7;
+    --ink-community-b: #67e8f9;
     --shadow:
         0 1px 0 rgba(255, 255, 255, 0.04) inset,
         0 24px 60px -30px rgba(0, 0, 0, 0.8);
@@ -1459,6 +1476,19 @@ html.menu-open {
         transparent 58%
     );
 }
+/* Ambient color: two blurred glows, kept away from the ASCII logo (top right),
+   whose canvas paints an opaque --footer-bg backdrop. */
+.footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(60% 65% at 5% 0%, var(--glow-cool), transparent 70%),
+        radial-gradient(55% 60% at 45% 105%, var(--glow-warm), transparent 70%);
+    transition: opacity 0.5s ease;
+}
 .footer .wrap {
     width: 100%;
     position: relative;
@@ -1512,6 +1542,38 @@ html.menu-open {
 .foot-sub {
     max-width: 44ch;
     color: var(--fg);
+}
+/* Gradient ink on "software / products / communities". --ink-a is the solid
+   fallback where background-clip: text is unsupported. */
+.foot-ink {
+    font-weight: 600;
+    color: var(--ink-a);
+}
+.foot-ink--software {
+    --ink-a: var(--ink-software-a);
+    --ink-b: var(--ink-software-b);
+}
+.foot-ink--product {
+    --ink-a: var(--ink-product-a);
+    --ink-b: var(--ink-product-b);
+}
+.foot-ink--community {
+    --ink-a: var(--ink-community-a);
+    --ink-b: var(--ink-community-b);
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .foot-ink {
+        background-image: linear-gradient(90deg, var(--ink-a), var(--ink-b));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+}
+@media (forced-colors: active) {
+    .foot-ink {
+        background: none;
+        color: CanvasText;
+    }
 }
 .footer .eyebrow {
     color: var(--fg-2);
