@@ -1510,6 +1510,7 @@ html.menu-open {
     color: var(--fg-2);
 }
 .foot-sub {
+    max-width: 44ch;
     color: var(--fg);
 }
 .footer .eyebrow {

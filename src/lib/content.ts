@@ -84,12 +84,6 @@ export type LangContent = {
     /** Role line under the name. */
     role: string;
     cta: string;
-    /** Dual-intent CTAs: recruiters vs. project/partner inquiries. The *Subject
-     *  strings pre-fill the mailto subject so Abraão can triage his inbox. */
-    hireLabel: string;
-    hireSubject: string;
-    projectLabel: string;
-    projectSubject: string;
     navH: string;
     connectH: string;
     emailH: string;
@@ -331,11 +325,7 @@ export const CONTENT: Record<Lang, LangContent> = {
     contact: {
       eyebrow: "Hello, I’m",
       role: "Full-Stack Software Engineer",
-      cta: "Let’s build something together!",
-      hireLabel: "I’m hiring",
-      hireSubject: "Hiring Abraão — let’s talk",
-      projectLabel: "I have a project",
-      projectSubject: "Project inquiry for Abraão",
+      cta: "I love to build software, products and communities. If you need help with any of them, let’s talk.",
       navH: "Navigate",
       connectH: "Connect",
       emailH: "Email",
@@ -582,11 +572,7 @@ export const CONTENT: Record<Lang, LangContent> = {
     contact: {
       eyebrow: "Olá, eu sou",
       role: "Engenheiro de Software Full-Stack",
-      cta: "Vamos construir algo juntos!",
-      hireLabel: "Estou contratando",
-      hireSubject: "Contratação — vamos conversar",
-      projectLabel: "Tenho um projeto",
-      projectSubject: "Proposta de projeto",
+      cta: "Adoro construir software, produtos e comunidades. Se precisar de ajuda com algum deles, vamos conversar.",
       navH: "Navegar",
       connectH: "Conectar",
       emailH: "Email",
