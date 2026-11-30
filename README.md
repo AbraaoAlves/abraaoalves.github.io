@@ -20,7 +20,7 @@ Professional portfolio built with Next.js 16, Tailwind CSS 4, and Framer Motion.
 ## 💻 Development
 
 ### Prerequisites
-- [Bun 1.4.2](https://bun.sh/docs/installation)
+- [Bun 1.4.5](https://bun.sh/docs/installation)
 
 ### Local Setup
 1. Install dependencies:
